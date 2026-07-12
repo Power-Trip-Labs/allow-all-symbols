@@ -1,0 +1,45 @@
+{
+	"schemaVersion": 1,
+	"id": "allow_symbols",
+	"version": "${version}",
+	"name": "Allow All Symbols",
+	"description": "Simple mod that allows disallowed symbols to be used.",
+	"authors": [
+		"Power Trip Labs"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/project/allow-all-symbols",
+		"issues": "https://github.com/Power-Trip-Labs/allow-all-symbols/issues",
+		"sources": "https://github.com/Power-Trip-Labs/allow-all-symbols"
+	},
+	"license": "CC-BY-NC-SA-1.0",
+	"icon": "assets/allow_symbols/icon.png",
+	"environment": "*",
+	"custom": {
+		"fabric-api:mod-presence": {
+			"client": "required",
+			"server": "optional"
+		}
+	},
+	"entrypoints": {
+		"main": [
+			"powertrip.allow_symbols.AllowAllSymbols"
+		],
+		"client": [
+			"powertrip.allow_symbols.client.AllowAllSymbolsClient"
+		]
+	},
+	"mixins": [
+		"allow_symbols.mixins.json",
+		{
+			"config": "allow_symbols.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.6",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
